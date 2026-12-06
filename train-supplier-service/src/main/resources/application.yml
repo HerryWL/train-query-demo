@@ -1,0 +1,36 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: train-supplier-service
+  # ========== MySQL 配置：暂时留空，后续填写 ==========
+  datasource:
+    url: ${TRAIN_DB_URL:}
+    username: ${TRAIN_DB_USER:}
+    password: ${TRAIN_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# ========== Dubbo Provider 配置 ==========
+dubbo:
+  application:
+    name: train-supplier-service
+    logger: slf4j
+  protocol:
+    name: dubbo
+    port: 20880
+  registry:
+    # Zookeeper 注册中心地址：留空，后续填写（如 127.0.0.1:2181）
+    address: ${ZK_ADDRESS:}
+    protocol: zookeeper
+    timeout: 10000
+  scan:
+    base-packages: com.train.supplier.rpc
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.train: INFO

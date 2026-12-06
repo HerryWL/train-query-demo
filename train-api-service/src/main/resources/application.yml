@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: train-api-service
+  # ========== Redis 配置：占位，后续填写 ==========
+  data:
+    redis:
+      host: ${REDIS_HOST:}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3000ms
+  jackson:
+    default-property-inclusion: non_null
+
+# ========== Dubbo Consumer 配置 ==========
+dubbo:
+  application:
+    name: train-api-service
+    logger: slf4j
+  registry:
+    # Zookeeper 注册中心地址：留空，后续填写（如 127.0.0.1:2181）
+    address: ${ZK_ADDRESS:}
+    protocol: zookeeper
+    timeout: 10000
+  consumer:
+    check: false          # 启动时不强制检查服务提供方，便于单独启动本服务
+    timeout: 3000
+    retries: 1
+
+# ========== RocketMQ 配置：占位，后续填写 ==========
+rocketmq:
+  name-server: ${ROCKETMQ_NAMESRV:}
+  producer:
+    group: train-query-producer
+    send-msg-timeout: 3000
+
+logging:
+  level:
+    com.train: INFO
+    org.apache.dubbo: WARN
